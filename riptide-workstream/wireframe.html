@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tally — wireframe: Players and scores</title>
+    <style>
+      :root { --gap: 12px; }
+      * { box-sizing: border-box; }
+      body {
+        font: 16px/1.4 system-ui, sans-serif;
+        margin: 0; padding: 24px;
+        background: #f4f5f7; color: #1a1a1a;
+        max-width: 640px; margin-inline: auto;
+      }
+      h1 { margin: 0 0 4px; }
+      .sub { color: #666; margin: 0 0 20px; font-size: 14px; }
+
+      .leader {
+        background: #1a2b4a; color: #fff;
+        padding: 16px; border-radius: 10px;
+        font-size: 20px; font-weight: 600;
+        margin-bottom: 20px;
+      }
+      .leader small { display:block; font-weight:400; font-size:13px; opacity:.7; }
+
+      form.add {
+        display: flex; gap: var(--gap); margin-bottom: 20px;
+      }
+      form.add input {
+        flex: 1; padding: 12px; font-size: 16px;
+        border: 1px solid #ccc; border-radius: 8px;
+      }
+      form.add button {
+        padding: 12px 18px; font-size: 16px; font-weight: 600;
+        border: 0; border-radius: 8px; background: #2b6; color: #fff;
+        cursor: pointer;
+      }
+
+      .card {
+        display: flex; align-items: center; gap: var(--gap);
+        background: #fff; border: 1px solid #e2e4e8;
+        border-radius: 10px; padding: 12px; margin-bottom: var(--gap);
+      }
+      .card .name { flex: 1; font-size: 18px; font-weight: 600; }
+      .card .score {
+        font-size: 28px; font-weight: 700; min-width: 48px; text-align: center;
+      }
+      .tap {
+        width: 52px; height: 52px; font-size: 26px; font-weight: 700;
+        border: 0; border-radius: 10px; cursor: pointer;
+      }
+      .tap.minus { background: #e9484820; color: #c33; }
+      .tap.plus  { background: #2b6a2b20; color: #2a2; }
+      .remove {
+        border: 0; background: none; color: #999; cursor: pointer;
+        font-size: 20px; line-height: 1; padding: 6px;
+      }
+      .note {
+        margin-top: 28px; padding: 14px; border-left: 3px solid #2b6;
+        background: #fff; font-size: 13px; color: #444;
+      }
+      .note b { color: #1a1a1a; }
+    </style>
+  </head>
+  <body>
+    <h1>Tally</h1>
+    <p class="sub">Wireframe — roadmap item 1: Players and scores (static mock, not the build)</p>
+
+    <div class="leader">
+      🏆 Alex leads with 7
+      <small>Leader banner — shows "No players yet" when empty, "Tied" when top score is shared</small>
+    </div>
+
+    <form class="add" onsubmit="return false">
+      <input type="text" placeholder="Add player…" value="" aria-label="New player name" />
+      <button type="submit">Add</button>
+    </form>
+
+    <div class="card">
+      <span class="name">Alex</span>
+      <button class="tap minus" aria-label="Subtract point from Alex">−</button>
+      <span class="score">7</span>
+      <button class="tap plus" aria-label="Add point to Alex">+</button>
+      <button class="remove" aria-label="Remove Alex">✕</button>
+    </div>
+
+    <div class="card">
+      <span class="name">Bru</span>
+      <button class="tap minus" aria-label="Subtract point from Bru">−</button>
+      <span class="score">4</span>
+      <button class="tap plus" aria-label="Add point to Bru">+</button>
+      <button class="remove" aria-label="Remove Bru">✕</button>
+    </div>
+
+    <div class="card">
+      <span class="name">Cass</span>
+      <button class="tap minus" aria-label="Subtract point from Cass">−</button>
+      <span class="score">4</span>
+      <button class="tap plus" aria-label="Add point to Cass">+</button>
+      <button class="remove" aria-label="Remove Cass">✕</button>
+    </div>
+
+    <div class="note">
+      <b>Notes.</b> Big +/− tap targets (~52px) for game-night thumbs.
+      Score logic lives in <code>scoreboard.js</code> (pure, testable);
+      <code>app.js</code> renders and wires the DOM. No persistence, history,
+      or share link in this slice — those are separate roadmap items.
+    </div>
+  </body>
+</html>
